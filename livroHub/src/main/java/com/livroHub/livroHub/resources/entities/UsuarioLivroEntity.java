@@ -4,7 +4,10 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table (name = "livro_usuario")
+@Table (name = "livro_usuario",
+        uniqueConstraints = {
+            @UniqueConstraint(columnNames = {"key_livro", "id_usuario", "status_livro"})
+        })
 @Getter
 @Setter
 @AllArgsConstructor
@@ -23,5 +26,8 @@ public class UsuarioLivroEntity {
     @ManyToOne
     @JoinColumn(name = "id_usuario", referencedColumnName = "id")
     private UsuarioEntity usuario;
+
+    @Enumerated(EnumType.STRING)
+    private StatusLivro statusLivro;
 
 }
