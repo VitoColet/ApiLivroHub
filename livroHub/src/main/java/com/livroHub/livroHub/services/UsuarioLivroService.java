@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -53,6 +54,10 @@ public class UsuarioLivroService {
     @Transactional
     public void deletarUsuarioLivro(String livroKey, Long id_usuario, StatusLivro statusLivro){
         usuarioLivroRepository.deleteByLivro_keyLivroAndUsuario_idAndStatusLivro(livroKey, id_usuario, statusLivro);
+    }
+
+    public List<UsuarioLivroEntity> getTodosLivrosPorIdEstatus(Long id, StatusLivro status){
+        return usuarioLivroRepository.findAllByUsuario_idAndStatusLivro(id, status);
     }
 
 }

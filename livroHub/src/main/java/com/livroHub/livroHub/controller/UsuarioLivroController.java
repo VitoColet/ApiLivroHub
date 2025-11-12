@@ -1,6 +1,7 @@
 package com.livroHub.livroHub.controller;
 
 import com.livroHub.livroHub.resources.dto.UsuarioLivroDto;
+import com.livroHub.livroHub.resources.entities.LivroEntity;
 import com.livroHub.livroHub.resources.entities.StatusLivro;
 import com.livroHub.livroHub.resources.entities.UsuarioLivroEntity;
 import com.livroHub.livroHub.services.UsuarioLivroService;
@@ -40,6 +41,11 @@ public class UsuarioLivroController {
         }
 
         return ResponseEntity.ok(resposta);
+    }
+
+    @GetMapping("/todos")
+    public ResponseEntity<List<UsuarioLivroEntity>> getTodosLivroPorIdEstatus(@RequestParam Long id, @RequestParam StatusLivro statusLivro){
+        return ResponseEntity.ok(service.getTodosLivrosPorIdEstatus(id, statusLivro));
     }
 
     @PostMapping

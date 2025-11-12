@@ -26,8 +26,8 @@ public class UsuarioController {
         return ResponseEntity.ok(service.getTodosUsuarios());
     }
 
-    @GetMapping("/{email}")
-    public ResponseEntity<UsuarioEntity> getUsuarioPorEmail(String email){
+    @GetMapping
+    public ResponseEntity<UsuarioEntity> getUsuarioPorEmail(@RequestParam String email){
         return ResponseEntity.ok(service.getUsuarioPorEmail(email));
     }
 

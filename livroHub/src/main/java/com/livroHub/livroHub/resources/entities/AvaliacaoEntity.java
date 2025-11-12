@@ -4,7 +4,10 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table (name = "avaliacoes")
+@Table (name = "avaliacoes",
+        uniqueConstraints = {
+                @UniqueConstraint(columnNames = {"key_livro", "usuario_id"})
+        })
 @Getter
 @Setter
 @AllArgsConstructor
@@ -16,9 +19,11 @@ public class AvaliacaoEntity {
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
-    @JoinColumn(name = "id_livro_usuario", referencedColumnName = "id")
-    private UsuarioLivroEntity usuarioLivro;
+    @Column (name = "usuario_id")
+    private Long usuarioId;
+
+    @Column (name = "key_livro")
+    private String keyLivro;
 
     private String tituloAvaliacao;
 
